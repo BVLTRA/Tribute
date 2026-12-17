@@ -1,42 +1,54 @@
 import { useState } from 'react';
+import { AnimatePresence, LayoutGroup } from 'motion/react';
 import { LanguageProvider, useLanguage } from './context/LanguageContext';
 import { useLiveProgram } from './hooks/useLiveProgram';
 import SelectLanguagePage from './pages/SelectLanguagePage';
-import WelcomeScreen from './components/WelcomeScreen';
+import WelcomePage from './pages/WelcomePage';
 import PartScreen from './components/PartScreen';
 import ProgramScreen from './components/ProgramScreen';
 
 function AppContent() {
   const { language } = useLanguage();
-  const [screen, setScreen] = useState('welcome'); // 'welcome' | 'part' | 'church' | 'graveside'
+  const [screen, setScreen] = useState('welcome');
   const { activeEventId, activeService, isAdmin, setLiveEvent } = useLiveProgram();
 
-  if (!language) {
-  return <SelectLanguagePage />;
-}
+  const currentView = !language ? 'select-language' : screen;
 
   return (
     <main className="app-shell">
-      {screen === 'welcome' && (
-        <WelcomeScreen onContinue={() => setScreen('part')} />
-      )}
+      <LayoutGroup>
+        <AnimatePresence mode="popLayout">
+          {currentView === 'select-language' && (
+            <SelectLanguagePage key="select-language" />
+          )}
 
-      {screen === 'part' && (
-        <PartScreen
-          activeService={activeService}
-          onSelectService={(serviceKey) => setScreen(serviceKey)}
-        />
-      )}
+          {currentView === 'welcome' && (
+            <WelcomePage
+              key="welcome"
+              onContinue={() => setScreen('part')}
+            />
+          )}
 
-      {(screen === 'church' || screen === 'graveside') && (
-        <ProgramScreen
-          serviceKey={screen}
-          activeEventId={activeEventId}
-          isAdmin={isAdmin}
-          onSelectLive={setLiveEvent}
-          onBack={() => setScreen('part')}
-        />
-      )}
+          {currentView === 'part' && (
+            <PartScreen
+              key="part"
+              activeService={activeService}
+              onSelectService={(serviceKey) => setScreen(serviceKey)}
+            />
+          )}
+
+          {(currentView === 'church' || currentView === 'graveside') && (
+            <ProgramScreen
+              key={currentView}
+              serviceKey={currentView}
+              activeEventId={activeEventId}
+              isAdmin={isAdmin}
+              onSelectLive={setLiveEvent}
+              onBack={() => setScreen('part')}
+            />
+          )}
+        </AnimatePresence>
+      </LayoutGroup>
     </main>
   );
 }

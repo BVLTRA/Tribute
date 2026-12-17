@@ -27,6 +27,7 @@ body,
 
 /* Mobile-first frame (full width on phones, centered phone width on desktop) */
 .app-shell {
+  position: relative;
   width: 100%;
   max-width: 430px;
   min-height: 100dvh;
@@ -34,6 +35,14 @@ body,
   background-color: var(--bg-page);
   container-type: inline-size;
   overflow-x: hidden;
+}
+
+
+.program-header__subtitle,
+.program-header__name,
+.welcome-header__subtitle,
+.welcome-header__name {
+  width: fit-content;
 }
 
 .page {
@@ -113,6 +122,14 @@ body,
   padding-top: 34cqw;
 }
 
+/* Keep Select Language wrapper full-width inside the arch */
+.select-lang-content {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
 .arch-heading {
   font-family: var(--font-serif);
   font-weight: 400;
@@ -153,4 +170,143 @@ body,
 .lang-option-btn:active {
   color: var(--gold);
   transform: scale(0.97);
+}
+
+/* --- Welcome Page Header (proportionally larger) --- */
+.welcome-header {
+  padding: 13cqw 6cqw 10cqw;
+}
+
+.welcome-header__subtitle {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-size: 5.8cqw;
+  line-height: 1.35;
+  color: var(--text-muted);
+  margin-bottom: 1.5cqw;
+}
+
+.welcome-header__name {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-size: 8.8cqw;
+  line-height: 1.18;
+  color: var(--text-black);
+}
+
+/* --- Welcome Arch + Concentric Circle Math --- */
+.welcome-arch {
+  --arch-r: 50cqw;
+  --arch-inset: 13cqw;
+  --circle-r: calc(var(--arch-r) - var(--arch-inset));
+  --circle-d: calc(var(--circle-r) * 2);
+
+  /* Exact inset from the top peak of the semicircle */
+  padding: var(--arch-inset) 6cqw 8cqw;
+  overflow: visible;
+}
+
+/* Portrait Stage: matches the exact diameter of the gold circle */
+.portrait-stage {
+  position: relative;
+  width: var(--circle-d);
+  height: var(--circle-d);
+  flex-shrink: 0;
+}
+
+.portrait-circle {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background-color: var(--gold);
+}
+
+/* Rectangular photo clipped ONLY along the bottom semicircle */
+.portrait-frame {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  min-height: 100%;
+  display: flex;
+  align-items: flex-end;
+  border-radius: 0 0 var(--circle-r) var(--circle-r);
+  overflow: hidden;
+}
+
+.portrait-img {
+  width: 100%;
+  height: auto;
+  display: block;
+  pointer-events: none;
+  user-select: none;
+}
+
+/* --- Dates, Diamond & Horizontal Divider --- */
+.welcome-dates {
+  width: var(--circle-d);
+  margin-top: 7cqw;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-family: var(--font-serif);
+  font-size: 5.2cqw;
+  color: var(--text-black);
+}
+
+.gold-diamond {
+  width: 2cqw;
+  height: 2cqw;
+  background-color: var(--gold);
+  transform: rotate(45deg);
+  flex-shrink: 0;
+}
+
+.welcome-divider {
+  width: var(--circle-d);
+  height: 1.5px;
+  background-color: var(--gold);
+  margin: 4.5cqw 0 9cqw;
+  transform-origin: center;
+}
+
+/* --- Prompt & Continue Button --- */
+.welcome-prompt {
+  max-width: var(--circle-d);
+  font-family: var(--font-serif);
+  font-size: 5.4cqw;
+  line-height: 1.4;
+  color: var(--text-black);
+  text-align: center;
+  text-wrap: balance;
+}
+
+.welcome-actions {
+  width: 100%;
+  margin-top: auto;
+  padding-top: 10cqw;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.continue-btn {
+  appearance: none;
+  background: transparent;
+  border: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 2cqw;
+  padding: 2cqw 1cqw;
+  font-family: var(--font-sans);
+  font-size: 4.4cqw;
+  font-weight: 300;
+  color: var(--text-black);
+  cursor: pointer;
+  transition: color 0.2s ease, transform 0.15s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.continue-btn:active {
+  color: var(--gold);
+  transform: translateX(3px);
 }
