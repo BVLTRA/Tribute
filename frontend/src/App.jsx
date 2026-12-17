@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { LanguageProvider, useLanguage } from './context/LanguageContext';
 import { useLiveProgram } from './hooks/useLiveProgram';
-import LanguageGate from './components/LanguageGate';
+import SelectLanguagePage from './pages/SelectLanguagePage';
 import WelcomeScreen from './components/WelcomeScreen';
 import PartScreen from './components/PartScreen';
 import ProgramScreen from './components/ProgramScreen';
@@ -12,8 +12,8 @@ function AppContent() {
   const { activeEventId, activeService, isAdmin, setLiveEvent } = useLiveProgram();
 
   if (!language) {
-    return <LanguageGate />;
-  }
+  return <SelectLanguagePage />;
+}
 
   return (
     <main className="app-shell">
