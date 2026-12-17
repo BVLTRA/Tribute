@@ -1,0 +1,38 @@
+.program-header {
+  padding: 3.5rem 1.5rem 2.75rem;
+}
+
+.program-header__top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+
+.program-header__svg {
+  display: block;
+  width: 68%;
+  max-width: 260px;
+  height: auto;
+}
+
+.program-header__action {
+  padding-top: 2cqw;
+  flex-shrink: 0;
+}
+
+.program-header__subtitle {
+  width: fit-content;
+  font-family: var(--font-serif);
+  font-size: 1.15rem;
+  line-height: 1.4;
+  color: var(--text-muted);
+  margin-bottom: 0.25rem;
+}
+
+.program-header__name {
+  width: fit-content;
+  font-family: var(--font-serif);
+  font-size: 1.25rem;
+  line-height: 1.38;
+  color: var(--text-black);
+}

@@ -4,24 +4,22 @@ import { LANGUAGES } from '../data/programData';
 import ProgramHeader from '../components/ProgramHeader';
 import ArchPanel from '../components/ArchPanel';
 import GoldDivider from '../components/GoldDivider';
+import { fadeProps } from '../motion';
+import './SelectLanguagePage.css';
 
 export default function SelectLanguagePage() {
   const { selectLanguage } = useLanguage();
 
   return (
-    <motion.div className="page select-lang-page">
+    <div className="page">
       <ProgramHeader
         subtitle="In Loving Memory of"
         firstNames="Ndondoleni Ndivhuho"
         surname="Mosehane"
       />
 
-      <ArchPanel className="select-lang-panel">
-        <motion.div
-          className="select-lang-content"
-          exit={{ opacity: 0, y: 16 }}
-          transition={{ duration: 0.22 }}
-        >
+      <ArchPanel padded>
+        <motion.div className="arch-panel__inner" {...fadeProps}>
           <h1 className="arch-heading">Language (Luambo)</h1>
 
           <GoldDivider align="center" width={48} />
@@ -40,6 +38,6 @@ export default function SelectLanguagePage() {
           </div>
         </motion.div>
       </ArchPanel>
-    </motion.div>
+    </div>
   );
 }

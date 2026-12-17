@@ -1,0 +1,25 @@
+.lang-options {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+  width: 100%;
+}
+
+.lang-option-btn {
+  padding: 0.65rem 2rem;
+  font-size: 1.2rem;
+  font-weight: 300;
+  color: var(--text-option);
+  transition: color 0.2s ease;
+}
+
+.lang-option-btn:hover,
+.lang-option-btn:focus-visible {
+  color: var(--text-black);
+  outline: none;
+}
+
+.lang-option-btn:active {
+  color: var(--gold);
+}

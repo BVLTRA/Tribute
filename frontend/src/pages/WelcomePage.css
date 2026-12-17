@@ -1,0 +1,121 @@
+.welcome-header {
+  padding: 13cqw 6cqw 10cqw;
+}
+
+.welcome-header__subtitle {
+  width: fit-content;
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-size: 5.8cqw;
+  line-height: 1.35;
+  color: var(--text-muted);
+  margin-bottom: 1.5cqw;
+}
+
+.welcome-header__name {
+  width: fit-content;
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-size: 8.8cqw;
+  line-height: 1.18;
+  color: var(--text-black);
+}
+
+.welcome-arch {
+  --arch-r: 50cqw;
+  --arch-inset: 13cqw;
+  --circle-r: calc(var(--arch-r) - var(--arch-inset));
+  --circle-d: calc(var(--circle-r) * 2);
+
+  padding: var(--arch-inset) 6cqw 8cqw;
+  overflow: visible;
+}
+
+.portrait-stage {
+  position: relative;
+  width: var(--circle-d);
+  height: var(--circle-d);
+  flex-shrink: 0;
+}
+
+.portrait-circle {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background-color: var(--gold);
+}
+
+.portrait-frame {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  min-height: 100%;
+  display: flex;
+  align-items: flex-end;
+  border-radius: 0 0 var(--circle-r) var(--circle-r);
+  overflow: hidden;
+}
+
+.portrait-img {
+  width: 100%;
+  height: auto;
+  display: block;
+  pointer-events: none;
+  user-select: none;
+}
+
+.welcome-dates {
+  width: var(--circle-d);
+  margin-top: 7cqw;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-family: var(--font-serif);
+  font-size: 5.2cqw;
+}
+
+.gold-diamond {
+  width: 2cqw;
+  height: 2cqw;
+  background-color: var(--gold);
+  transform: rotate(45deg);
+  flex-shrink: 0;
+}
+
+.welcome-divider {
+  width: var(--circle-d);
+  height: 1.5px;
+  background-color: var(--gold);
+  margin: 4.5cqw 0 9cqw;
+}
+
+.welcome-prompt {
+  max-width: var(--circle-d);
+  font-family: var(--font-serif);
+  font-size: 5.4cqw;
+  line-height: 1.4;
+  text-wrap: balance;
+}
+
+.welcome-actions {
+  width: 100%;
+  margin-top: auto;
+  padding-top: 10cqw;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.continue-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 2cqw;
+  padding: 2cqw 1cqw;
+  font-size: 4.4cqw;
+  font-weight: 300;
+  transition: color 0.2s ease;
+}
+
+.continue-btn:active {
+  color: var(--gold);
+}

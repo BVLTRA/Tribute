@@ -4,19 +4,19 @@ import { useLanguage } from '../context/LanguageContext';
 import { DECEASED } from '../data/programData';
 import ArchPanel from '../components/ArchPanel';
 import granPhoto from '../assets/gran.png';
-
-const smoothEase = [0.22, 1, 0.36, 1];
+import { MOVE, fadeProps } from '../motion';
+import './WelcomePage.css';
 
 export default function WelcomePage({ onContinue }) {
   const { ui } = useLanguage();
 
   return (
-    <motion.div className="page welcome-page">
+    <div className="page">
       <header className="welcome-header">
         <motion.p
           layoutId="memory-label"
           layout="position"
-          transition={{ duration: 0.65, ease: smoothEase }}
+          transition={MOVE}
           className="welcome-header__subtitle"
         >
           {ui.inLovingMemory}
@@ -24,7 +24,7 @@ export default function WelcomePage({ onContinue }) {
 
         <motion.h1
           layoutId="deceased-name"
-          transition={{ duration: 0.65, ease: smoothEase }}
+          transition={MOVE}
           className="welcome-header__name"
         >
           Ndondoleni Ndivhuho
@@ -34,72 +34,40 @@ export default function WelcomePage({ onContinue }) {
       </header>
 
       <ArchPanel className="welcome-arch">
-        <div className="portrait-stage">
-          <motion.div
-            className="portrait-circle"
-            initial={{ scale: 0.85, opacity: 0 }}
-            animate={{ scale: 1, opacity: 1 }}
-            transition={{ duration: 0.6, delay: 0.12, ease: smoothEase }}
-          />
+        <motion.div className="arch-panel__inner" {...fadeProps}>
+          <div className="portrait-stage">
+            <div className="portrait-circle" />
+            <div className="portrait-frame">
+              <img
+                src={granPhoto}
+                alt={DECEASED.name}
+                className="portrait-img"
+              />
+            </div>
+          </div>
 
-          <motion.div
-            className="portrait-frame"
-            initial={{ y: 20, opacity: 0 }}
-            animate={{ y: 0, opacity: 1 }}
-            transition={{ duration: 0.65, delay: 0.2, ease: smoothEase }}
-          >
-            <img
-              src={granPhoto}
-              alt={DECEASED.name}
-              className="portrait-img"
-            />
-          </motion.div>
-        </div>
+          <div className="welcome-dates">
+            <span>{DECEASED.born}</span>
+            <span className="gold-diamond" aria-hidden="true" />
+            <span>{DECEASED.passed}</span>
+          </div>
 
-        <motion.div
-          className="welcome-dates"
-          initial={{ y: 12, opacity: 0 }}
-          animate={{ y: 0, opacity: 1 }}
-          transition={{ duration: 0.5, delay: 0.3, ease: smoothEase }}
-        >
-          <span>{DECEASED.born}</span>
-          <span className="gold-diamond" aria-hidden="true" />
-          <span>{DECEASED.passed}</span>
-        </motion.div>
+          <div className="welcome-divider" aria-hidden="true" />
 
-        <motion.div
-          className="welcome-divider"
-          initial={{ scaleX: 0, opacity: 0 }}
-          animate={{ scaleX: 1, opacity: 1 }}
-          transition={{ duration: 0.55, delay: 0.35, ease: smoothEase }}
-          aria-hidden="true"
-        />
+          <p className="welcome-prompt">{ui.continuePrompt}</p>
 
-        <motion.p
-          className="welcome-prompt"
-          initial={{ y: 12, opacity: 0 }}
-          animate={{ y: 0, opacity: 1 }}
-          transition={{ duration: 0.5, delay: 0.42, ease: smoothEase }}
-        >
-          {ui.continuePrompt}
-        </motion.p>
-
-        <motion.div
-          className="welcome-actions"
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ duration: 0.45, delay: 0.5 }}
-        >
-          <button
-            type="button"
-            className="continue-btn"
-            onClick={onContinue}
-          >
-            <span>{ui.continueBtn}</span>
-            <MoveRight size={20} strokeWidth={1.3} />
-          </button>
+          <div className="welcome-actions">
+            <button
+              type="button"
+              className="continue-btn"
+              onClick={onContinue}
+            >
+              <span>{ui.continueBtn}</span>
+              <MoveRight size={20} strokeWidth={1.3} />
+            </button>
+          </div>
         </motion.div>
       </ArchPanel>
-    </motion.div>
+    </div>
   );
 }

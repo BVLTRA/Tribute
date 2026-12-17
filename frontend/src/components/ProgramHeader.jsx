@@ -1,6 +1,8 @@
 import { motion } from 'motion/react';
 import eventProgramSvg from '../assets/event-program.svg';
 import GoldDivider from './GoldDivider';
+import { MOVE, fadeProps } from '../motion';
+import './ProgramHeader.css';
 
 export default function ProgramHeader({
   subtitle = 'In Loving Memory of',
@@ -10,10 +12,7 @@ export default function ProgramHeader({
 }) {
   return (
     <header className="program-header">
-      <motion.div
-        exit={{ opacity: 0, y: -14 }}
-        transition={{ duration: 0.25 }}
-      >
+      <motion.div {...fadeProps}>
         <div className="program-header__top">
           <img
             src={eventProgramSvg}
@@ -29,7 +28,7 @@ export default function ProgramHeader({
       <motion.p
         layoutId="memory-label"
         layout="position"
-        transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
+        transition={MOVE}
         className="program-header__subtitle"
       >
         {subtitle}
@@ -37,7 +36,7 @@ export default function ProgramHeader({
 
       <motion.p
         layoutId="deceased-name"
-        transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
+        transition={MOVE}
         className="program-header__name"
       >
         {firstNames}

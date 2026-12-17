@@ -1,18 +1,28 @@
 import { createContext, useContext, useState } from 'react';
 import { LANGUAGES, UI_TEXT } from '../data/programData';
 
-const STORAGE_KEY = 'program_lang';
+const LANG_STORAGE_KEY = 'program_lang';
+export const SCREEN_STORAGE_KEY = 'program_screen';
+export const PROGRAM_SCREENS = ['church', 'graveside'];
+
+export function isProgramScreen(screen) {
+  return PROGRAM_SCREENS.includes(screen);
+}
+
 const LanguageContext = createContext(null);
 
 export function LanguageProvider({ children }) {
   const [language, setLanguage] = useState(() => {
-    const saved = localStorage.getItem(STORAGE_KEY);
+    const lastScreen = sessionStorage.getItem(SCREEN_STORAGE_KEY);
+    if (!isProgramScreen(lastScreen)) return null;
+
+    const saved = sessionStorage.getItem(LANG_STORAGE_KEY);
     return saved && LANGUAGES[saved] ? saved : null;
   });
 
   const selectLanguage = (code) => {
     if (!LANGUAGES[code]) return;
-    localStorage.setItem(STORAGE_KEY, code);
+    sessionStorage.setItem(LANG_STORAGE_KEY, code);
     setLanguage(code);
   };
 

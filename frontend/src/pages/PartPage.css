@@ -1,0 +1,60 @@
+.translate-btn {
+  padding: 1.5cqw;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: opacity 0.2s ease;
+}
+
+.translate-btn:active {
+  opacity: 0.6;
+}
+
+.translate-btn__icon {
+  width: 10.5cqw;
+  height: 10.5cqw;
+  display: block;
+}
+
+.part-options {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 7cqw;
+  width: 100%;
+  margin-top: 1cqw;
+}
+
+.part-option-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.5cqw;
+  padding: 2cqw 6cqw;
+  transition: opacity 0.2s ease;
+}
+
+.part-option-btn:active {
+  opacity: 0.6;
+}
+
+.part-option-kicker {
+  font-size: 4.4cqw;
+  font-weight: 300;
+  color: var(--text-option);
+  display: inline-flex;
+  align-items: center;
+}
+
+.part-option-title {
+  font-size: 5cqw;
+  font-weight: 400;
+}
+
+.live-dot {
+  width: 1.8cqw;
+  height: 1.8cqw;
+  border-radius: 50%;
+  background-color: var(--gold);
+  margin-left: 1.5cqw;
+}

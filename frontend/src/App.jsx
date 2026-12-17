@@ -1,51 +1,69 @@
-import { useState } from 'react';
-import { AnimatePresence, LayoutGroup } from 'motion/react';
-import { LanguageProvider, useLanguage } from './context/LanguageContext';
+import { useEffect, useState } from 'react';
+import { AnimatePresence, LayoutGroup, motion } from 'motion/react';
+import {
+  LanguageProvider,
+  useLanguage,
+  SCREEN_STORAGE_KEY,
+  isProgramScreen,
+} from './context/LanguageContext';
 import { useLiveProgram } from './hooks/useLiveProgram';
 import SelectLanguagePage from './pages/SelectLanguagePage';
 import WelcomePage from './pages/WelcomePage';
-import PartScreen from './components/PartScreen';
+import PartPage from './pages/PartPage';
 import ProgramScreen from './components/ProgramScreen';
+
+const layerExit = { transition: { duration: 0.25 } };
 
 function AppContent() {
   const { language } = useLanguage();
-  const [screen, setScreen] = useState('welcome');
+  const [screen, setScreen] = useState(() => {
+    const lastScreen = sessionStorage.getItem(SCREEN_STORAGE_KEY);
+    return isProgramScreen(lastScreen) ? lastScreen : 'welcome';
+  });
+
   const { activeEventId, activeService, isAdmin, setLiveEvent } = useLiveProgram();
 
   const currentView = !language ? 'select-language' : screen;
 
+  useEffect(() => {
+    sessionStorage.setItem(SCREEN_STORAGE_KEY, currentView);
+  }, [currentView]);
+
   return (
     <main className="app-shell">
       <LayoutGroup>
-        <AnimatePresence mode="popLayout">
+        <AnimatePresence initial={false}>
           {currentView === 'select-language' && (
-            <SelectLanguagePage key="select-language" />
+            <motion.div key="select-language" className="page-layer" exit={layerExit}>
+              <SelectLanguagePage />
+            </motion.div>
           )}
 
           {currentView === 'welcome' && (
-            <WelcomePage
-              key="welcome"
-              onContinue={() => setScreen('part')}
-            />
+            <motion.div key="welcome" className="page-layer" exit={layerExit}>
+              <WelcomePage onContinue={() => setScreen('part')} />
+            </motion.div>
           )}
 
           {currentView === 'part' && (
-            <PartScreen
-              key="part"
-              activeService={activeService}
-              onSelectService={(serviceKey) => setScreen(serviceKey)}
-            />
+            <motion.div key="part" className="page-layer" exit={layerExit}>
+              <PartPage
+                activeService={activeService}
+                onSelectService={(serviceKey) => setScreen(serviceKey)}
+              />
+            </motion.div>
           )}
 
           {(currentView === 'church' || currentView === 'graveside') && (
-            <ProgramScreen
-              key={currentView}
-              serviceKey={currentView}
-              activeEventId={activeEventId}
-              isAdmin={isAdmin}
-              onSelectLive={setLiveEvent}
-              onBack={() => setScreen('part')}
-            />
+            <motion.div key={currentView} className="page-layer" exit={layerExit}>
+              <ProgramScreen
+                serviceKey={currentView}
+                activeEventId={activeEventId}
+                isAdmin={isAdmin}
+                onSelectLive={setLiveEvent}
+                onBack={() => setScreen('part')}
+              />
+            </motion.div>
           )}
         </AnimatePresence>
       </LayoutGroup>
