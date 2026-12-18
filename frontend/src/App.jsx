@@ -1,17 +1,17 @@
-import { useEffect, useState } from 'react';
-import { AnimatePresence, LayoutGroup, motion } from 'motion/react';
+import { useEffect, useState } from "react";
+import { AnimatePresence, LayoutGroup, motion } from "motion/react";
 import {
   LanguageProvider,
   useLanguage,
   SCREEN_STORAGE_KEY,
   isProgramScreen,
-} from './context/LanguageContext';
-import { useLiveProgram } from './hooks/useLiveProgram';
-import SelectLanguagePage from './pages/SelectLanguagePage';
-import WelcomePage from './pages/WelcomePage';
-import PartPage from './pages/PartPage';
-import ProgramPage from './pages/ProgramPage';
-import Footer from './components/Footer';
+} from "./context/LanguageContext";
+import { useLiveProgram } from "./hooks/useLiveProgram";
+import SelectLanguagePage from "./pages/SelectLanguagePage";
+import WelcomePage from "./pages/WelcomePage";
+import PartPage from "./pages/PartPage";
+import ProgramPage from "./pages/ProgramPage";
+import Footer from "./components/Footer";
 
 const layerExit = { transition: { duration: 0.25 } };
 
@@ -19,12 +19,19 @@ function AppContent() {
   const { language } = useLanguage();
   const [screen, setScreen] = useState(() => {
     const lastScreen = sessionStorage.getItem(SCREEN_STORAGE_KEY);
-    return isProgramScreen(lastScreen) ? lastScreen : 'welcome';
+    return isProgramScreen(lastScreen) ? lastScreen : "welcome";
   });
 
-  const { activeEventId, activeService, isAdmin, setLiveEvent } = useLiveProgram();
+  const {
+    activeEventId,
+    activeService,
+    isAdmin,
+    isOnline,
+    setLiveEvent,
+    resetLiveEvent,
+  } = useLiveProgram();
 
-  const currentView = !language ? 'select-language' : screen;
+  const currentView = !language ? "select-language" : screen;
 
   useEffect(() => {
     sessionStorage.setItem(SCREEN_STORAGE_KEY, currentView);
@@ -36,19 +43,23 @@ function AppContent() {
       <div className="page-stage">
         <LayoutGroup>
           <AnimatePresence initial={false}>
-            {currentView === 'select-language' && (
-              <motion.div key="select-language" className="page-layer" exit={layerExit}>
+            {currentView === "select-language" && (
+              <motion.div
+                key="select-language"
+                className="page-layer"
+                exit={layerExit}
+              >
                 <SelectLanguagePage />
               </motion.div>
             )}
 
-            {currentView === 'welcome' && (
+            {currentView === "welcome" && (
               <motion.div key="welcome" className="page-layer" exit={layerExit}>
-                <WelcomePage onContinue={() => setScreen('part')} />
+                <WelcomePage onContinue={() => setScreen("part")} />
               </motion.div>
             )}
 
-            {currentView === 'part' && (
+            {currentView === "part" && (
               <motion.div key="part" className="page-layer" exit={layerExit}>
                 <PartPage
                   activeService={activeService}
@@ -57,14 +68,20 @@ function AppContent() {
               </motion.div>
             )}
 
-            {(currentView === 'home' || currentView === 'graveside') && (
-              <motion.div key={currentView} className="page-layer" exit={layerExit}>
+            {(currentView === "home" || currentView === "graveside") && (
+              <motion.div
+                key={currentView}
+                className="page-layer"
+                exit={layerExit}
+              >
                 <ProgramPage
                   serviceKey={currentView}
                   activeEventId={activeEventId}
                   isAdmin={isAdmin}
+                  isOnline={isOnline}
                   onSelectLive={setLiveEvent}
-                  onBack={() => setScreen('part')}
+                  onResetLive={resetLiveEvent}
+                  onBack={() => setScreen("part")}
                 />
               </motion.div>
             )}

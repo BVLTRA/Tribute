@@ -27,7 +27,7 @@ export default function WelcomePage({ onContinue }) {
           transition={MOVE}
           className="welcome-header__name"
         >
-          Ndondoleni Ndivhuho
+          Nndondoleni Ndivhuho
           <br />
           Mosehane
         </motion.h1>

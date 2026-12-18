@@ -1,9 +1,9 @@
+import { useEffect, useRef } from 'react';
 import { motion } from 'motion/react';
 import { MoveLeft } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
 import { SERVICES } from '../data/programData';
-import Footer from '../components/Footer';
-import homeIcon from '../assets/church-icon.svg'; // swap if you add a home-icon.svg
+import homeIcon from '../assets/church-icon.svg';
 import gravesideIcon from '../assets/graveside-icon.svg';
 import translateSvg from '../assets/translate.svg';
 import { MOVE, fadeProps } from '../motion';
@@ -15,16 +15,32 @@ const SERVICE_ICONS = {
 };
 
 export default function ProgramPage({
-  serviceKey, // 'home' | 'graveside'
+  serviceKey,
   activeEventId,
   isAdmin,
+  isOnline,
   onSelectLive,
+  onResetLive,
   onBack,
 }) {
   const { language, t, ui, toggleLanguage } = useLanguage();
+  const activeItemRef = useRef(null);
   const service = SERVICES[serviceKey] || { mc: null, items: [] };
   const serviceTitle =
     serviceKey === 'home' ? ui.homeHeading : ui.gravesideHeading;
+
+  useEffect(() => {
+    if (!activeEventId || !activeItemRef.current) return;
+
+    const timer = setTimeout(() => {
+      activeItemRef.current?.scrollIntoView({
+        behavior: 'smooth',
+        block: 'center',
+      });
+    }, 120);
+
+    return () => clearTimeout(timer);
+  }, [activeEventId, serviceKey]);
 
   return (
     <div className="page program-page">
@@ -67,7 +83,21 @@ export default function ProgramPage({
             )}
 
             {isAdmin && (
-              <p className="admin-hint">Live control active — tap an item</p>
+              <div className="admin-bar">
+                <p className="admin-hint">
+                  {isOnline
+                    ? 'Live control active — tap an item'
+                    : 'Offline — live control paused'}
+                </p>
+                <button
+                  type="button"
+                  className="admin-reset-btn"
+                  onClick={onResetLive}
+                  disabled={!activeEventId || !isOnline}
+                >
+                  Reset
+                </button>
+              </div>
             )}
           </header>
 
@@ -92,10 +122,13 @@ export default function ProgramPage({
               return (
                 <li
                   key={item.id}
+                  ref={isActive ? activeItemRef : null}
                   className={`timeline-item ${depthClass} ${
                     isActive ? 'is-active' : ''
-                  } ${isAdmin ? 'is-clickable' : ''}`}
-                  onClick={() => isAdmin && onSelectLive(serviceKey, item.id)}
+                  } ${isAdmin && isOnline ? 'is-clickable' : ''}`}
+                  onClick={() =>
+                    isAdmin && isOnline && onSelectLive(serviceKey, item.id)
+                  }
                 >
                   {isActive && (
                     <motion.span
@@ -122,8 +155,6 @@ export default function ProgramPage({
             })}
           </ol>
         </motion.div>
-
-        <Footer />
       </motion.section>
     </div>
   );

@@ -26,7 +26,7 @@ export default function SelectLanguagePage() {
     <div className="page">
       <ProgramHeader
         subtitle="In Loving Memory of"
-        firstNames="Ndondoleni Ndivhuho"
+        firstNames="Nndondoleni Ndivhuho"
         surname="Mosehane"
       />
 

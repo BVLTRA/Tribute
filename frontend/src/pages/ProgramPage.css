@@ -103,10 +103,38 @@
   font-weight: 400;
 }
 
+.admin-bar {
+  margin-top: 3.5cqw;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 3cqw;
+}
+
 .admin-hint {
-  margin-top: 2cqw;
   font-size: 3.4cqw;
   color: var(--gold-text);
+}
+
+.admin-reset-btn {
+  padding: 1.4cqw 3.8cqw;
+  border: 1px solid var(--gold);
+  border-radius: 999px;
+  font-size: 3.3cqw;
+  font-weight: 400;
+  color: var(--gold-text);
+  flex-shrink: 0;
+  transition: background-color 0.2s ease, color 0.2s ease, opacity 0.2s ease;
+}
+
+.admin-reset-btn:active:not(:disabled) {
+  background-color: var(--gold);
+  color: #FFFFFF;
+}
+
+.admin-reset-btn:disabled {
+  opacity: 0.4;
+  cursor: default;
 }
 
 /* --- Vertical Gold Rail + Nested Timeline --- */
