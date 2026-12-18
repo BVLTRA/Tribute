@@ -12,6 +12,7 @@ export default function PartPage({
   activeService,
   onSelectService,
   onOpenObituary,
+  onOpenThankYou,
 }) {
   const { language, ui, toggleLanguage } = useLanguage();
 
@@ -67,13 +68,22 @@ export default function PartPage({
             </button>
           </div>
 
-          <div className="part-obituary-wrap">
+          <div className="part-secondary-actions">
             <button
               type="button"
               className="obituary-btn"
               onClick={onOpenObituary}
             >
               <span>{ui.obituaryBtn}</span>
+              <MoveRight size={17} strokeWidth={1.4} />
+            </button>
+
+            <button
+              type="button"
+              className="obituary-btn"
+              onClick={onOpenThankYou}
+            >
+              <span>{ui.thankYouBtn}</span>
               <MoveRight size={17} strokeWidth={1.4} />
             </button>
           </div>

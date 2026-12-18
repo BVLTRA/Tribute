@@ -11,6 +11,7 @@ import SelectLanguagePage from "./pages/SelectLanguagePage";
 import WelcomePage from "./pages/WelcomePage";
 import PartPage from "./pages/PartPage";
 import ObituaryPage from './pages/ObituaryPage';
+import ThankYouPage from './pages/ThankYouPage';
 import ProgramPage from "./pages/ProgramPage";
 import Footer from "./components/Footer";
 
@@ -66,6 +67,7 @@ function AppContent() {
                   activeService={activeService}
                   onSelectService={(serviceKey) => setScreen(serviceKey)}
                   onOpenObituary={() => setScreen('obituary')}
+                  onOpenThankYou={() => setScreen('thank-you')}
                 />
               </motion.div>
             )}
@@ -73,6 +75,12 @@ function AppContent() {
             {currentView === 'obituary' && (
               <motion.div key="obituary" className="page-layer" exit={layerExit}>
                 <ObituaryPage onBack={() => setScreen('part')} />
+              </motion.div>
+            )}
+
+            {currentView === 'thank-you' && (
+              <motion.div key="thank-you" className="page-layer" exit={layerExit}>
+                <ThankYouPage onBack={() => setScreen('part')} />
               </motion.div>
             )}
 

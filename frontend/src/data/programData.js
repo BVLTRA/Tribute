@@ -31,6 +31,11 @@ export const UI_TEXT = {
         obituaryHeading: 'Obituary',
         obituaryLiveHint:
             'You can view the obituary on the previous screen, under the two service options.',
+        thankYouBtn: 'Word of Thanks',
+        thankYouHeading: 'Thank You',
+        thankYouByline: 'From the Mosehane Family',
+        thankYouHint:
+            'You can view a thank you note from the family on the previous screen, under the Obituary button.',
     },
     ve: {
         inLovingMemory: 'Kha u humbula nga lufuno',
@@ -53,6 +58,11 @@ export const UI_TEXT = {
         obituaryHeading: 'Nganea-vhutshilo',
         obituaryLiveHint:
             'Ni nga vhala nganea-vhutshilo kha siaṱari lo fhiraho, nga fhasi ha zwikhetho zwivhili zwa tshumelo.',
+        thankYouBtn: 'Maipfi a u Livhuwa',
+        thankYouHeading: 'Ri a Livhuwa',
+        thankYouByline: 'U bva kha Muṱa wa ha Mosehane',
+        thankYouHint:
+            'Ni nga vhala maipfi a u livhuwa a bvaho kha muṱa kha siaṱari lo fhiraho, nga fhasi ha Nganea-vhutshilo.',
     },
 };
 

@@ -87,26 +87,28 @@
   background-color: #FFFFFF;
 }
 
-.part-obituary-wrap {
-  margin-top: min(4.5cqw, 2.2svh);
+.part-secondary-actions {
+  margin-top: min(3.8cqw, 1.8svh);
   width: 100%;
   display: flex;
-  justify-content: center;
+  flex-direction: column;
+  align-items: center;
+  gap: min(3cqw, 1.4svh);
 }
 
 .obituary-btn {
   width: 74cqw;
-  min-height: 46px;
+  min-height: 44px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 2.2cqw;
-  padding: min(3.2cqw, 1.6svh) 6cqw;
+  padding: min(2.8cqw, 1.3svh) 6cqw;
   border: 1.5px solid var(--gold);
   border-radius: 999px;
   background-color: rgba(197, 167, 83, 0.14);
   font-family: var(--font-serif);
-  font-size: min(4.8cqw, 2.5svh);
+  font-size: min(4.6cqw, 2.3svh);
   font-weight: 400;
   color: var(--text-black);
   transition: background-color 0.2s ease, color 0.2s ease;

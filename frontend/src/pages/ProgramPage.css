@@ -312,9 +312,15 @@
 .timeline-item__hint {
   margin-top: 2cqw;
   padding-top: 1.8cqw;
-  border-top: 1px solid rgba(255, 255, 255, 0.35);
+  border-top: 1px solid rgba(197, 167, 83, 0.4);
   font-size: 3.4cqw;
   font-weight: 300;
   line-height: 1.4;
+  color: var(--gold-text);
+  transition: color 0.25s ease, border-color 0.25s ease;
+}
+
+.timeline-item.is-active .timeline-item__hint {
+  border-top-color: rgba(255, 255, 255, 0.35);
   color: rgba(255, 255, 255, 0.95);
 }

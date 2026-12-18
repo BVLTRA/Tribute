@@ -14,6 +14,8 @@ const SERVICE_ICONS = {
   graveside: gravesideIcon,
 };
 
+const CLOSING_ITEM_IDS = new Set(['home-7', 'grave-2-8']);
+
 export default function ProgramPage({
   serviceKey,
   activeEventId,
@@ -157,6 +159,9 @@ export default function ProgramPage({
                         >
                           {ui.obituaryLiveHint}
                         </motion.p>
+                              )}
+                              {CLOSING_ITEM_IDS.has(item.id) && (
+                        <p className="timeline-item__hint">{ui.thankYouHint}</p>
                       )}
                     </div>
                   </div>
