@@ -5,6 +5,7 @@
   --text-muted: #555555;
   --text-option: #6E6E6E;
   --text-black: #000000;
+  --gold-text: #9E7E2E;
   --font-serif: 'Playfair Display', Georgia, serif;
   --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
 }
@@ -96,3 +97,4 @@ button {
   display: flex;
   flex-direction: column;
 } 
+

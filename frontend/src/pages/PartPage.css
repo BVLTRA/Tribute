@@ -20,35 +20,50 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 7cqw;
+  gap: 4.5cqw;
   width: 100%;
   margin-top: 1cqw;
 }
 
 .part-option-btn {
+  width: 74cqw;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 1.5cqw;
-  padding: 2cqw 6cqw;
-  transition: opacity 0.2s ease;
+  gap: 0.8cqw;
+  padding: 3.4cqw 7cqw;
+  border: 1.5px solid var(--gold);
+  border-radius: 999px;
+  background-color: transparent;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.part-option-btn:hover,
+.part-option-btn:focus-visible {
+  background-color: rgba(197, 167, 83, 0.12);
+  outline: none;
 }
 
 .part-option-btn:active {
-  opacity: 0.6;
+  background-color: var(--gold);
 }
 
 .part-option-kicker {
-  font-size: 4.4cqw;
+  font-family: var(--font-sans);
+  font-size: 3.6cqw;
   font-weight: 300;
   color: var(--text-option);
   display: inline-flex;
   align-items: center;
+  transition: color 0.2s ease;
 }
 
 .part-option-title {
-  font-size: 5cqw;
+  font-family: var(--font-serif);
+  font-size: 4.8cqw;
   font-weight: 400;
+  color: var(--text-black);
+  transition: color 0.2s ease;
 }
 
 .live-dot {
@@ -57,4 +72,17 @@
   border-radius: 50%;
   background-color: var(--gold);
   margin-left: 1.5cqw;
+  transition: background-color 0.2s ease;
+}
+
+.part-option-btn:active .part-option-kicker {
+  color: rgba(255, 255, 255, 0.88);
+}
+
+.part-option-btn:active .part-option-title {
+  color: #FFFFFF;
+}
+
+.part-option-btn:active .live-dot {
+  background-color: #FFFFFF;
 }

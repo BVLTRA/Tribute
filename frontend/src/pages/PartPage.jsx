@@ -40,11 +40,11 @@ export default function PartPage({ activeService, onSelectService }) {
             <button
               type="button"
               className="part-option-btn"
-              onClick={() => onSelectService('church')}
+              onClick={() => onSelectService('home')}
             >
               <span className="part-option-kicker">
                 {ui.part1Label}
-                {activeService === 'church' && <span className="live-dot" />}
+                {activeService === 'home' && <span className="live-dot" />}
               </span>
               <span className="part-option-title">{ui.part1Title}</span>
             </button>

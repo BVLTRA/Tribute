@@ -1,0 +1,282 @@
+.program-page {
+  position: relative;
+}
+
+.program-top-bar {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 2;
+  padding: 5.5cqw 5.5cqw 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  pointer-events: none;
+}
+
+.program-top-bar button {
+  pointer-events: auto;
+}
+
+.back-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.6cqw;
+  color: var(--text-option);
+  text-align: left;
+  transition: color 0.2s ease;
+}
+
+.back-btn:active {
+  color: var(--text-black);
+}
+
+.back-btn__arrow {
+  width: 5.5cqw;
+  height: 5.5cqw;
+  display: block;
+}
+
+.back-btn__label {
+  font-size: 4.3cqw;
+  font-weight: 300;
+  line-height: 1.22;
+  white-space: pre-line;
+  max-width: 28cqw;
+}
+
+.gable-panel {
+  flex: 1;
+  width: 100%;
+  margin-top: 10cqw;
+  background-color: var(--bg-arch);
+  clip-path: polygon(50% 0%, 100% 50cqw, 100% 100%, 0% 100%, 0% 50cqw);
+  padding: 23cqw 5cqw 8cqw;
+  display: flex;
+  flex-direction: column;
+}
+
+.service-icon {
+  display: block;
+  width: 13cqw;
+  height: auto;
+  margin: 0 auto 10cqw;
+}
+
+.program-body {
+  width: 100%;
+  flex: 1;
+}
+
+.service-heading {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-size: 10.5cqw;
+  line-height: 1.15;
+  color: var(--text-black);
+}
+
+.service-heading__sub {
+  display: block;
+  color: var(--gold-text);
+  margin-top: 1cqw;
+}
+
+/* --- MC Line --- */
+.service-mc {
+  margin-top: 5cqw;
+  padding-top: 3.5cqw;
+  border-top: 1px solid rgba(197, 167, 83, 0.45);
+  font-size: 4cqw;
+  line-height: 1.4;
+}
+
+.service-mc__label {
+  color: var(--text-option);
+  font-weight: 300;
+}
+
+.service-mc__name {
+  color: var(--text-black);
+  font-weight: 400;
+}
+
+.admin-hint {
+  margin-top: 2cqw;
+  font-size: 3.4cqw;
+  color: var(--gold-text);
+}
+
+/* --- Vertical Gold Rail + Nested Timeline --- */
+.timeline {
+  --rail-w: max(3px, 1cqw);
+
+  list-style: none;
+  position: relative;
+  margin-top: 8cqw;
+  padding: 3cqw 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1.2cqw;
+}
+
+.timeline::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: var(--rail-w);
+  background-color: var(--gold);
+  border-radius: 999px;
+}
+
+/* Depth-based left indentation & aligned number columns */
+.depth-0 {
+  --indent: 6.5cqw;
+  --num-col: 6cqw;
+}
+
+.depth-1 {
+  --indent: 10cqw;
+  --num-col: 8.5cqw;
+}
+
+.depth-2 {
+  --indent: 14cqw;
+  --num-col: 11.5cqw;
+}
+
+/* Group headings (3. Words by / 3.3. Family representatives) */
+.timeline-group {
+  display: grid;
+  grid-template-columns: var(--num-col) 1fr;
+  align-items: baseline;
+  padding: 3.5cqw 3cqw 1cqw var(--indent);
+  color: var(--gold-text);
+  font-family: var(--font-serif);
+  font-size: 4.5cqw;
+}
+
+.timeline-group.depth-1 {
+  padding-top: 2.5cqw;
+  font-family: var(--font-sans);
+  font-size: 3.8cqw;
+  font-weight: 500;
+  color: var(--text-muted);
+}
+
+/* Selectable event rows */
+.timeline-item {
+  position: relative;
+  padding: 2.4cqw 4cqw 2.4cqw var(--indent);
+  color: var(--text-option);
+  transition: color 0.25s ease;
+}
+
+.timeline-item.depth-1,
+.timeline-item.depth-2 {
+  padding-top: 2cqw;
+  padding-bottom: 2cqw;
+}
+
+.timeline-item.is-clickable {
+  cursor: pointer;
+}
+
+.timeline-item__content {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: var(--num-col) 1fr;
+  align-items: baseline;
+}
+
+.timeline-num {
+  font-family: var(--font-sans);
+  font-size: 3.6cqw;
+  font-weight: 300;
+  color: var(--text-option);
+  opacity: 0.85;
+  transition: color 0.25s ease, opacity 0.25s ease;
+}
+
+.timeline-item__text {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5cqw;
+}
+
+.timeline-item__label {
+  font-size: 4.3cqw;
+  font-weight: 400;
+  line-height: 1.3;
+  color: var(--text-black);
+  transition: color 0.25s ease;
+}
+
+.depth-2 .timeline-item__label {
+  font-size: 4cqw;
+}
+
+.timeline-item__speaker {
+  font-size: 3.7cqw;
+  font-weight: 300;
+  line-height: 1.3;
+  color: var(--text-option);
+  transition: color 0.25s ease;
+}
+
+/* Active live highlight state */
+.timeline-item.is-active .timeline-num {
+  color: rgba(255, 255, 255, 0.85);
+  opacity: 1;
+}
+
+.timeline-item.is-active .timeline-item__label {
+  color: #FFFFFF;
+  font-weight: 500;
+}
+
+.timeline-item.is-active .timeline-item__speaker {
+  color: rgba(255, 255, 255, 0.92);
+}
+
+/* Full-width gold bar + concave rail fillets */
+.timeline-pill {
+  position: absolute;
+  inset: 0;
+  background-color: var(--gold);
+  border-radius: 0 2.8cqw 2.8cqw 0;
+  z-index: 0;
+}
+
+.timeline-pill::before,
+.timeline-pill::after {
+  content: '';
+  position: absolute;
+  left: calc(var(--rail-w) - 0.5px);
+  width: 3.2cqw;
+  height: 3.2cqw;
+  pointer-events: none;
+}
+
+.timeline-pill::before {
+  bottom: 100%;
+  background: radial-gradient(
+    circle at 100% 0%,
+    transparent 3.1cqw,
+    var(--gold) 3.25cqw
+  );
+}
+
+.timeline-pill::after {
+  top: 100%;
+  background: radial-gradient(
+    circle at 100% 100%,
+    transparent 3.1cqw,
+    var(--gold) 3.25cqw
+  );
+}

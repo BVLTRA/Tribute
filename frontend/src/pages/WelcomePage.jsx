@@ -54,18 +54,14 @@ export default function WelcomePage({ onContinue }) {
 
           <div className="welcome-divider" aria-hidden="true" />
 
-          <p className="welcome-prompt">{ui.continuePrompt}</p>
-
-          <div className="welcome-actions">
-            <button
-              type="button"
-              className="continue-btn"
-              onClick={onContinue}
-            >
-              <span>{ui.continueBtn}</span>
-              <MoveRight size={20} strokeWidth={1.3} />
-            </button>
-          </div>
+          <button
+            type="button"
+            className="welcome-continue-btn"
+            onClick={onContinue}
+          >
+            <span>{ui.continueBtn}</span>
+            <MoveRight size={18} strokeWidth={1.5} />
+          </button>
         </motion.div>
       </ArchPanel>
     </div>

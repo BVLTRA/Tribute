@@ -3,8 +3,7 @@ import { LANGUAGES, UI_TEXT } from '../data/programData';
 
 const LANG_STORAGE_KEY = 'program_lang';
 export const SCREEN_STORAGE_KEY = 'program_screen';
-export const PROGRAM_SCREENS = ['church', 'graveside'];
-
+export const PROGRAM_SCREENS = ['home', 'graveside'];
 export function isProgramScreen(screen) {
   return PROGRAM_SCREENS.includes(screen);
 }

@@ -90,31 +90,26 @@
   margin: 4.5cqw 0 9cqw;
 }
 
-.welcome-prompt {
-  max-width: var(--circle-d);
-  font-family: var(--font-serif);
-  font-size: 5.4cqw;
-  line-height: 1.4;
-  text-wrap: balance;
-}
-
-.welcome-actions {
-  width: 100%;
-  margin-top: auto;
-  padding-top: 10cqw;
-  display: flex;
-  justify-content: flex-end;
-}
-
-.continue-btn {
+.welcome-continue-btn {
   display: inline-flex;
   align-items: center;
-  gap: 2cqw;
-  padding: 2cqw 1cqw;
-  font-size: 4.4cqw;
-  font-weight: 300;
-  transition: color 0.2s ease;
+  justify-content: center;
+  gap: 2.5cqw;
+  padding: 3.4cqw 9cqw;
+  border: 1.5px solid var(--gold);
+  border-radius: 999px;
+  font-family: var(--font-serif);
+  font-size: 4.8cqw;
+  color: var(--text-black);
+  background-color: transparent;
+  transition: background-color 0.2s ease, color 0.2s ease;
 }
+
+.welcome-continue-btn:active {
+  background-color: var(--gold);
+  color: #FFFFFF;
+}
+
 
 .continue-btn:active {
   color: var(--gold);
