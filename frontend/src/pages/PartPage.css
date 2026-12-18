@@ -86,3 +86,32 @@
 .part-option-btn:active .live-dot {
   background-color: #FFFFFF;
 }
+
+.part-obituary-wrap {
+  margin-top: 6.5cqw;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+}
+
+.obituary-btn {
+  width: 74cqw;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 2.2cqw;
+  padding: 3.2cqw 6cqw;
+  border: 1.5px solid var(--gold);
+  border-radius: 999px;
+  background-color: rgba(197, 167, 83, 0.14);
+  font-family: var(--font-serif);
+  font-size: 4.5cqw;
+  font-weight: 400;
+  color: var(--text-black);
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.obituary-btn:active {
+  background-color: var(--gold);
+  color: #FFFFFF;
+}

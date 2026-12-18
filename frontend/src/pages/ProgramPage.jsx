@@ -148,6 +148,16 @@ export default function ProgramPage({
                       {speaker && (
                         <span className="timeline-item__speaker">{speaker}</span>
                       )}
+                      {isActive && item.id === 'home-4' && (
+                        <motion.p
+                          className="timeline-item__hint"
+                          initial={{ opacity: 0 }}
+                          animate={{ opacity: 1 }}
+                          transition={{ duration: 0.25 }}
+                        >
+                          {ui.obituaryLiveHint}
+                        </motion.p>
+                      )}
                     </div>
                   </div>
                 </li>

@@ -10,6 +10,7 @@ import { useLiveProgram } from "./hooks/useLiveProgram";
 import SelectLanguagePage from "./pages/SelectLanguagePage";
 import WelcomePage from "./pages/WelcomePage";
 import PartPage from "./pages/PartPage";
+import ObituaryPage from './pages/ObituaryPage';
 import ProgramPage from "./pages/ProgramPage";
 import Footer from "./components/Footer";
 
@@ -59,12 +60,19 @@ function AppContent() {
               </motion.div>
             )}
 
-            {currentView === "part" && (
+            {currentView === 'part' && (
               <motion.div key="part" className="page-layer" exit={layerExit}>
                 <PartPage
                   activeService={activeService}
                   onSelectService={(serviceKey) => setScreen(serviceKey)}
+                  onOpenObituary={() => setScreen('obituary')}
                 />
+              </motion.div>
+            )}
+
+            {currentView === 'obituary' && (
+              <motion.div key="obituary" className="page-layer" exit={layerExit}>
+                <ObituaryPage onBack={() => setScreen('part')} />
               </motion.div>
             )}
 

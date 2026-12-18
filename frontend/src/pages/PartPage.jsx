@@ -1,4 +1,5 @@
 import { motion } from 'motion/react';
+import { MoveRight } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
 import ProgramHeader from '../components/ProgramHeader';
 import ArchPanel from '../components/ArchPanel';
@@ -7,7 +8,11 @@ import translateSvg from '../assets/translate.svg';
 import { fadeProps } from '../motion';
 import './PartPage.css';
 
-export default function PartPage({ activeService, onSelectService }) {
+export default function PartPage({
+  activeService,
+  onSelectService,
+  onOpenObituary,
+}) {
   const { language, ui, toggleLanguage } = useLanguage();
 
   const translateButton = (
@@ -59,6 +64,17 @@ export default function PartPage({ activeService, onSelectService }) {
                 {activeService === 'graveside' && <span className="live-dot" />}
               </span>
               <span className="part-option-title">{ui.part2Title}</span>
+            </button>
+          </div>
+
+          <div className="part-obituary-wrap">
+            <button
+              type="button"
+              className="obituary-btn"
+              onClick={onOpenObituary}
+            >
+              <span>{ui.obituaryBtn}</span>
+              <MoveRight size={17} strokeWidth={1.4} />
             </button>
           </div>
         </motion.div>

@@ -308,3 +308,13 @@
     var(--gold) 3.25cqw
   );
 }
+
+.timeline-item__hint {
+  margin-top: 2cqw;
+  padding-top: 1.8cqw;
+  border-top: 1px solid rgba(255, 255, 255, 0.35);
+  font-size: 3.4cqw;
+  font-weight: 300;
+  line-height: 1.4;
+  color: rgba(255, 255, 255, 0.95);
+}
