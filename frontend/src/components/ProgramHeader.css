@@ -1,5 +1,5 @@
 .program-header {
-  padding: 3.5rem 1.5rem 2.75rem;
+  padding: min(10cqw, 5svh) 6cqw min(6.5cqw, 3.2svh);
 }
 
 .program-header__top {
@@ -10,29 +10,29 @@
 
 .program-header__svg {
   display: block;
-  width: 68%;
-  max-width: 260px;
+  width: min(66cqw, 36svh);
+  max-width: 265px;
   height: auto;
 }
 
 .program-header__action {
-  padding-top: 2cqw;
+  padding-top: 1.5cqw;
   flex-shrink: 0;
 }
 
 .program-header__subtitle {
   width: fit-content;
   font-family: var(--font-serif);
-  font-size: 1.15rem;
-  line-height: 1.4;
+  font-size: min(4.8cqw, 2.6svh);
+  line-height: 1.35;
   color: var(--text-muted);
-  margin-bottom: 0.25rem;
+  margin-bottom: 0.4svh;
 }
 
 .program-header__name {
   width: fit-content;
   font-family: var(--font-serif);
-  font-size: 1.25rem;
-  line-height: 1.38;
+  font-size: min(5.2cqw, 2.8svh);
+  line-height: 1.32;
   color: var(--text-black);
 }

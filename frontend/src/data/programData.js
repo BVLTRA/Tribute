@@ -28,6 +28,7 @@ export const UI_TEXT = {
         footerBuiltBy: 'Designed and built by Tshedza Mosehane',
         footerPortfolio: 'View portfolio',
         obituaryBtn: 'View Obituary',
+        obituaryHeading: 'Obituary',
         obituaryLiveHint:
             'You can view the obituary on the previous screen, under the two service options.',
     },
@@ -49,6 +50,7 @@ export const UI_TEXT = {
         footerBuiltBy: 'Yo olwa na u fhaṱwa nga Tshedza Mosehane',
         footerPortfolio: 'Vhonani portfolio',
         obituaryBtn: 'Vhalani Nganea-vhutshilo',
+        obituaryHeading: 'Nganea-vhutshilo',
         obituaryLiveHint:
             'Ni nga vhala nganea-vhutshilo kha siaṱari lo fhiraho, nga fhasi ha zwikhetho zwivhili zwa tshumelo.',
     },

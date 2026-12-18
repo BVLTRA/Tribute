@@ -1,0 +1,94 @@
+.obituary-page {
+  position: relative;
+}
+
+.obituary-gable {
+  flex: 1;
+  width: 100%;
+  margin-top: 10cqw;
+  background-color: var(--bg-arch);
+  clip-path: polygon(50% 0%, 100% 50cqw, 100% 100%, 0% 100%, 0% 50cqw);
+  padding: 23cqw 6cqw 12cqw;
+  display: flex;
+  flex-direction: column;
+}
+
+.obituary-icon {
+  display: block;
+  width: 12cqw;
+  height: auto;
+  margin: 0 auto 12cqw;
+}
+
+.obituary-body {
+  width: 100%;
+  flex: 1;
+  text-align: left;
+}
+
+.obituary-title {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-size: 10.5cqw;
+  line-height: 1.15;
+  color: var(--text-black);
+}
+
+.obituary-rule {
+  width: 100%;
+  height: 1.2px;
+  background-color: var(--gold);
+  margin: 4cqw 0 4.5cqw;
+}
+
+.obituary-byline {
+  font-family: var(--font-sans);
+  font-size: 3.9cqw;
+  line-height: 1.45;
+  margin-bottom: 6.5cqw;
+}
+
+.obituary-byline__label {
+  font-weight: 300;
+  color: var(--text-option);
+}
+
+.obituary-byline__name {
+  font-weight: 400;
+  color: var(--text-black);
+}
+
+.obituary-text {
+  display: flex;
+  flex-direction: column;
+  gap: 5cqw;
+  font-family: var(--font-sans);
+  font-weight: 300;
+  font-size: 4.15cqw;
+  line-height: 1.65;
+  color: #4A4A4A;
+}
+
+.obituary-closing {
+  margin-top: 8.5cqw;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3.5cqw;
+  text-align: center;
+}
+
+.obituary-closing__diamond {
+  width: 1.8cqw;
+  height: 1.8cqw;
+  background-color: var(--gold);
+  transform: rotate(45deg);
+}
+
+.obituary-closing__text {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 4.8cqw;
+  line-height: 1.4;
+  color: var(--text-black);
+}

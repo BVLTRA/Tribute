@@ -11,7 +11,7 @@
 }
 
 .arch-panel--padded {
-  padding-top: 30cqw;
+  padding-top: min(30cqw, 14svh);
 }
 
 .arch-panel__inner {
