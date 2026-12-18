@@ -38,7 +38,7 @@ export const UI_TEXT = {
             'You can view a thank you note from the family on the previous screen, under the Obituary button.',
     },
     ve: {
-        inLovingMemory: 'Kha u humbula nga lufuno',
+        inLovingMemory: 'Tshumelo ya u humbula nga lufuno, vhutshilo ha vho-',
         continueBtn: 'Bvelani phanḓa',
         funeralOf: 'Mbulungo ya',
         selectService: 'Nangani Tshumelo',
@@ -60,7 +60,7 @@ export const UI_TEXT = {
             'Ni nga vhala nganea-vhutshilo kha siaṱari lo fhiraho, nga fhasi ha zwikhetho zwivhili zwa tshumelo.',
         thankYouBtn: 'Maipfi a u Livhuwa',
         thankYouHeading: 'Ri a Livhuwa',
-        thankYouByline: 'U bva kha Muṱa wa ha Mosehane',
+        thankYouByline: 'U bva kha muṱa wa ha-Mosehane',
         thankYouHint:
             'Ni nga vhala maipfi a u livhuwa a bvaho kha muṱa kha siaṱari lo fhiraho, nga fhasi ha Nganea-vhutshilo.',
     },
@@ -155,7 +155,7 @@ export const SERVICES = {
                 number: '3.6.',
                 depth: 1,
                 label: { en: 'Grandchildren representative', ve: 'Muimeleli wa vhaḓuhulu' },
-                speaker: { en: 'Mr Tshedza Mosehane', ve: 'Vho-Tshedza Mosehane' },
+                speaker: { en: 'Mr Tshedza Mosehane', ve: 'Tshedza Mosehane' },
             },
             {
                 id: 'home-3-7',
@@ -232,7 +232,7 @@ export const SERVICES = {
                 isGroup: true,
                 label: {
                     en: 'Burial (Section 1)',
-                    ve: 'U swiṱa (Khethekanyo ya 1)',
+                    ve: 'Khethekanyo ya 1: U swiṱa ',
                 },
             },
             {
@@ -256,7 +256,7 @@ export const SERVICES = {
                 isGroup: true,
                 label: {
                     en: 'Unveiling of the tombstone (Section 2)',
-                    ve: 'U fukula tombo (Khethekanyo ya 2)',
+                    ve: 'Khethekanyo ya 2: U tibulwa ha tombo ',
                 },
             },
             {
@@ -270,10 +270,10 @@ export const SERVICES = {
                 id: 'grave-2-2',
                 number: '2.2.',
                 depth: 1,
-                label: { en: 'Unveiling', ve: 'U fukula tombo' },
+                label: { en: 'Unveiling', ve: 'U tibula tombo' },
                 speaker: {
                     en: 'Mses Anzani Mosehane and Andani Ramaligela',
-                    ve: 'Vho-Anzani Mosehane na Vho-Andani Ramaligela',
+                    ve: 'Anzani Mosehane na Andani Ramaligela',
                 },
             },
             {
@@ -281,7 +281,7 @@ export const SERVICES = {
                 number: '2.3.',
                 depth: 1,
                 label: { en: 'Reading of tombstone', ve: 'U vhala tombo' },
-                speaker: { en: 'Ms Zwonaka Marageni', ve: 'Vho-Zwonaka Marageni' },
+                speaker: { en: 'Ms Zwonaka Marageni', ve: 'Zwonaka Marageni' },
             },
             {
                 id: 'grave-2-4',
@@ -290,7 +290,7 @@ export const SERVICES = {
                 label: { en: 'Laying of flowers', ve: 'U vhea maluvha' },
                 speaker: {
                     en: 'Mses Anzani, Andani, Zwonaka',
-                    ve: 'Vho-Anzani, Vho-Andani na Vho-Zwonaka',
+                    ve: 'Anzani, Andani na Zwonaka',
                 },
             },
             {
@@ -299,7 +299,7 @@ export const SERVICES = {
                 depth: 1,
                 label: {
                     en: 'Words by funeral undertaker',
-                    ve: 'Maipfi a vha vhulungi',
+                    ve: 'Maipfi nga vha vhulungi',
                 },
                 speaker: 'Marindi Funeral Scheme',
             },
@@ -307,7 +307,7 @@ export const SERVICES = {
                 id: 'grave-2-6',
                 number: '2.6.',
                 depth: 1,
-                label: { en: 'Words by Musanda', ve: 'Maipfi a bvaho Musanda' },
+                label: { en: 'Words by Musanda', ve: 'Mazwiwa a bvaho Musanda' },
                 speaker: 'Vha-Musanda',
             },
             {
@@ -316,7 +316,7 @@ export const SERVICES = {
                 depth: 1,
                 label: {
                     en: 'Vote of thanks and announcements',
-                    ve: 'Maipfi a u livhuwa na nḓivhadzo',
+                    ve: 'Maipfi a ndivhuwo na nḓivhadzo',
                 },
                 speaker: { en: 'Mrs Percy Sepoloane', ve: 'Vho-Percy Sepoloane' },
             },
