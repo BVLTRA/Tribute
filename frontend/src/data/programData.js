@@ -40,21 +40,21 @@ export const UI_TEXT = {
     ve: {
         inLovingMemory: 'Tshumelo ya u humbula nga lufuno, vhutshilo ha vho-',
         continueBtn: 'Bvelani phanḓa',
-        funeralOf: 'Mbulungo ya',
-        selectService: 'Nangani Tshumelo',
-        part1Label: 'Tshipiḓa tsha 1',
+        funeralOf: 'Mbulungo ya vho-',
+        selectService: 'Kha vha nange Tshumelo',
+        part1Label: 'Tshipiḓa tsha u thoma',
         part1Title: 'Tshumelo ya Hayani',
-        part2Label: 'Tshipiḓa tsha 2',
-        part2Title: 'Tshumelo ya Tshaloni',
+        part2Label: 'Tshipiḓa tsha vhuvhili',
+        part2Title: 'Tshumelo ya Mavhidani',
         serviceHeading: 'Tshumelo',
         homeHeading: 'Hayani',
         gravesideHeading: 'Tshaloni',
-        mcLabel: 'Mulangamushumo',
-        backBtn: 'Humelani\nmurahu',
+        mcLabel: 'Mutshimbidzamushumo',
+        backBtn: 'Kha vha \nhumele \nmurahu',
         footerPrepared: 'Yo lugiselwa\nMuṱa wa ha Mosehane',
         footerBuiltBy: 'Yo olwa na u fhaṱwa nga Tshedza Mosehane',
         footerPortfolio: 'Vhonani portfolio',
-        obituaryBtn: 'Vhalani Nganea-vhutshilo',
+        obituaryBtn: 'Khavha vhale Nganea-vhutshilo',
         obituaryHeading: 'Nganea-vhutshilo',
         obituaryLiveHint:
             'Ni nga vhala nganea-vhutshilo kha siaṱari lo fhiraho, nga fhasi ha zwikhetho zwivhili zwa tshumelo.',
@@ -62,7 +62,7 @@ export const UI_TEXT = {
         thankYouHeading: 'Ri a Livhuwa',
         thankYouByline: 'U bva kha muṱa wa ha-Mosehane',
         thankYouHint:
-            'Ni nga vhala maipfi a u livhuwa a bvaho kha muṱa kha siaṱari lo fhiraho, nga fhasi ha Nganea-vhutshilo.',
+            'Vha nga vhala maipfi a u livhuwa a bvaho kha muṱa kha siaṱari lo fhiraho, nga fhasi ha Nganea-vhutshilo.',
     },
 };
 
@@ -78,21 +78,21 @@ export const SERVICES = {
                 number: '1.',
                 depth: 0,
                 label: { en: 'Opening Prayer', ve: 'Thabelo ya u vula' },
-                speaker: { en: 'Pastor Raphulu', ve: 'Mufunzi Raphulu' },
+                speaker: { en: 'Pastor Raphulu', ve: 'Vhafunzi vho-Raphulu' },
             },
             {
                 id: 'home-2',
                 number: '2.',
                 depth: 0,
                 label: { en: 'Welcome', ve: 'U ṱanganedza vhaeni' },
-                speaker: 'Richard Moemi',
+                speaker: 'vho-Richard Moemi',
             },
             {
                 id: 'home-3',
                 number: '3.',
                 depth: 0,
                 isGroup: true,
-                label: { en: 'Words by', ve: 'Maipfi a bvaho kha' },
+                label: { en: 'Words by:', ve: 'Maipfi a bvaho kha:' },
             },
             {
                 id: 'home-3-1',
@@ -105,7 +105,7 @@ export const SERVICES = {
                 id: 'home-3-2',
                 number: '3.2.',
                 depth: 1,
-                label: { en: "Neighbours' representative", ve: 'Muimeleli wa vhahura' },
+                label: { en: "Neighbours' representative", ve: 'Muimeleli wa vhadzulatsini' },
                 speaker: { en: 'Ms Joyce Rambau', ve: 'Vho-Joyce Rambau' },
             },
             {
@@ -113,7 +113,7 @@ export const SERVICES = {
                 number: '3.3.',
                 depth: 1,
                 isGroup: true,
-                label: { en: 'Family representatives', ve: 'Vhaimeleli vha miṱa' },
+                label: { en: 'Family representatives:', ve: 'Vhaimeleli vha miṱa:' },
             },
             {
                 id: 'home-3-3-1',
@@ -164,7 +164,7 @@ export const SERVICES = {
                 isGroup: true,
                 label: {
                     en: "In-laws' representatives",
-                    ve: 'Vhaimeleli vha vhamakhulu na vhakwasha',
+                    ve: 'Vhaimeleli vha vhomakhulu na vhakwasha',
                 },
             },
             {
@@ -196,13 +196,13 @@ export const SERVICES = {
                 number: '4.',
                 depth: 0,
                 label: { en: 'Reading of the obituary', ve: 'U vhala nganea-vhutshilo' },
-                speaker: { en: 'Ms Mahlatse Magampa', ve: 'Vho-Mahlatse Magampa' },
+                speaker: { en: 'Ms Mahlatse Magampa', ve: 'Mahlatse Magampa' },
             },
             {
                 id: 'home-5',
                 number: '5.',
                 depth: 0,
-                label: { en: 'Sermon', ve: 'Pfunzo ya Ipfi' },
+                label: { en: 'Sermon', ve: 'Thero' },
                 speaker: 'Dr Muligwe',
             },
             {
@@ -210,14 +210,14 @@ export const SERVICES = {
                 number: '6.',
                 depth: 0,
                 label: { en: 'Announcements', ve: 'Nḓivhadzo' },
-                speaker: { en: 'MC', ve: 'Mulangamushumo' },
+                speaker: { en: 'MC', ve: 'Mutshimbidzamushumo' },
             },
             {
                 id: 'home-7',
                 number: '7.',
                 depth: 0,
                 label: { en: 'Closing Prayer', ve: 'Thabelo ya u vala' },
-                speaker: { en: 'Pastor Raphulu', ve: 'Mufunzi Raphulu' },
+                speaker: { en: 'Pastor Raphulu', ve: 'Vhafunzi vho-Raphulu' },
             },
         ],
     },
@@ -232,7 +232,7 @@ export const SERVICES = {
                 isGroup: true,
                 label: {
                     en: 'Burial (Section 1)',
-                    ve: 'Khethekanyo ya 1: U swiṱa ',
+                    ve: 'Tshhipida tsha u thoma: U swiṱa ',
                 },
             },
             {
@@ -240,7 +240,7 @@ export const SERVICES = {
                 number: '1.1.',
                 depth: 1,
                 label: { en: 'Opening Prayer', ve: 'Thabelo ya u vula' },
-                speaker: { en: 'Pastor', ve: 'Mufunzi' },
+                speaker: { en: 'Pastor', ve: 'Vhafunzi' },
             },
             {
                 id: 'grave-1-2',
@@ -256,14 +256,14 @@ export const SERVICES = {
                 isGroup: true,
                 label: {
                     en: 'Unveiling of the tombstone (Section 2)',
-                    ve: 'Khethekanyo ya 2: U tibulwa ha tombo ',
+                    ve: 'Tshhipida tsha vhuvhili: U tibulwa ha tombo ',
                 },
             },
             {
                 id: 'grave-2-1',
                 number: '2.1.',
                 depth: 1,
-                label: { en: 'Pastor T Seenya', ve: 'Mufunzi T Seenya' },
+                label: { en: 'Pastor T Seenya', ve: 'Vhafunzi vho-T Seenya' },
                 speaker: '',
             },
             {
@@ -325,7 +325,7 @@ export const SERVICES = {
                 number: '2.8.',
                 depth: 1,
                 label: { en: 'Closing Prayer', ve: 'Thabelo ya u vala' },
-                speaker: { en: 'Pastor T Seenya', ve: 'Mufunzi T Seenya' },
+                speaker: { en: 'Pastor T Seenya', ve: 'Vhafunzi vho-T Seenya' },
             },
         ],
     },
