@@ -8,6 +8,23 @@
   --gold-text: #9E7E2E;
   --font-serif: 'Playfair Display', Georgia, serif;
   --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+  --stage-height: 100lvh;
+}
+
+@supports (-webkit-touch-callout: none) {
+  :root {
+    --stage-height: calc(100lvh + 68px);
+  }
+
+  html,
+  body {
+    background-color: #F4E7C5;
+  }
+
+  .app-shell {
+    /* Keeps top pull-down bounce matching the #F9F5F0 header */
+    box-shadow: 0 -300px 0 0 var(--bg-page);
+  }
 }
 
 * {
@@ -37,15 +54,31 @@ button {
   position: relative;
   width: 100%;
   max-width: 430px;
-  min-height: 100dvh;
+  min-height: var(--stage-height);
   margin: 0 auto;
   background-color: var(--bg-page);
   container-type: inline-size;
-  overflow-x: hidden;
+  overflow-x: clip;
+  display: flex;
+  flex-direction: column;
+}
+
+.page-stage {
+  display: grid;
+  min-height: var(--stage-height);
+  width: 100%;
+}
+
+.page-layer {
+  grid-area: 1 / 1;
+  width: 100%;
+  min-height: var(--stage-height);
+  display: flex;
+  flex-direction: column;
 }
 
 .page {
-  min-height: 100dvh;
+  flex: 1;
   display: flex;
   flex-direction: column;
 }
@@ -72,29 +105,4 @@ button {
   letter-spacing: -0.01em;
 }
 
-.app-shell {
-  position: relative;
-  width: 100%;
-  max-width: 430px;
-  min-height: 100dvh;
-  margin: 0 auto;
-  background-color: var(--bg-page);
-  container-type: inline-size;
-  overflow-x: hidden;
-  display: grid;
-}
-
-.page-layer {
-  grid-area: 1 / 1;
-  width: 100%;
-  min-height: 100dvh;
-  display: flex;
-  flex-direction: column;
-}
-
-.page {
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-} 
 
